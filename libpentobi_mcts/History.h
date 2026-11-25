@@ -23,6 +23,7 @@ using libpentobi_base::Variant;
     This class can be used, for instance, to uniquely remember a board
     position for reusing parts of previous computations. The state includes:
     - the game variant
+    - the initial setup placements
     - the history of moves
     - the color to play */
 class History
@@ -68,6 +69,8 @@ private:
     Color::IntType m_nu_colors;
 
     Variant m_variant;
+
+    Setup m_setup;
 
     ArrayList<ColorMove, Board::max_moves> m_moves;
 

@@ -214,6 +214,31 @@ Return the name of the GTP engine (`Pentobi`).
 
 Play a move for a given color in the current board position.
 
+`set_board` _compact-sgf_
+
+Replace the current four-player Classic position without reading a file. This
+is a Pentobi extension; check `known_command set_board` before using it.
+The engine must already be running Classic (for example, `--game classic
+--nobook`).
+
+```text
+set_board (;GM[Blokus]A1[b19,c19][a20]A2[t20]PL[2])
+```
+
+Send one unquoted ASCII token (at most 4096 bytes), with no embedded whitespace,
+escapes, or comments. It must contain one SGF root node with `GM[Blokus]`,
+`PL[1]` through `PL[4]` to select the turn, and optional `A1` through `A4` for
+blue, yellow, red, and green. Write one bracket per complete piece, with its
+cells separated by commas; omit empty colors. Coordinates are `a1` through
+`t20`, including column `i`. Board size and unused pieces are derived from
+the variant and placements.
+
+The command validates the static position, not its historical reachability.
+A successful response is empty; a rejected command leaves the previous position
+and turn unchanged. Use `all_legal` and `reg_genmove` with the requested color
+to analyze without playing a move. A setup replaces the previous history and
+cannot itself be undone.
+
 `quit`
 
 Exit the command loop and quit the engine.

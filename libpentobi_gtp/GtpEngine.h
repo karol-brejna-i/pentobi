@@ -40,6 +40,7 @@ public:
     void cmd_move_info(Arguments args, Response& response);
     void cmd_p(Arguments args);
     void cmd_param_base(Arguments args, Response& response);
+    void cmd_set_board(Arguments args);
     void cmd_play(Arguments args);
     void cmd_point_integers(Response& response);
     void cmd_showboard(Response& response);
@@ -59,7 +60,7 @@ public:
 
     void set_show_board(bool enable);
 
-    const Board& get_board() const { return m_game.get_board(); }
+    const Board& get_board() const { return m_game->get_board(); }
 
 protected:
     Color get_color_arg(Arguments args, unsigned i) const;
@@ -73,7 +74,7 @@ private:
 
     bool m_resign = true;
 
-    Game m_game;
+    std::unique_ptr<Game> m_game;
 
     PlayerBase* m_player = nullptr;
 
